@@ -18,15 +18,40 @@ import { LinkButton } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const features = [
-  { title: "Tokenized card billing", copy: "Store reusable payment sources after checkout and retry invoices with clean lifecycle state.", icon: RiBankCardLine },
-  { title: "Direct debit mandates", copy: "Initialize mandates, poll authorization status, and bill bank payment sources on schedule.", icon: RiShieldCheckLine },
-  { title: "Recurring invoices", copy: "Create upcoming invoices, collect due balances, and surface fallback checkout links.", icon: RiExchangeDollarLine },
-  { title: "Webhook forwarding", copy: "Emit signed merchant events with durable delivery logs and retry-ready queueing.", icon: RiWebhookLine },
-  { title: "Merchant subaccount splits", copy: "Keep tenant billing connected to Nomba settlement and payout operations.", icon: RiGitBranchLine },
-  { title: "AI-ready MCP operations", copy: "Model billing primitives cleanly enough for future assistant-led operations.", icon: RiRobot2Line },
+  {
+    title: "Tokenized card billing",
+    copy: "Store reusable payment sources after checkout and retry invoices with clean lifecycle state.",
+    icon: RiBankCardLine,
+  },
+  {
+    title: "Direct debit mandates",
+    copy: "Initialize mandates, poll authorization status, and bill bank payment sources on schedule.",
+    icon: RiShieldCheckLine,
+  },
+  {
+    title: "Recurring invoices",
+    copy: "Create upcoming invoices, collect due balances, and surface fallback checkout links.",
+    icon: RiExchangeDollarLine,
+  },
+  {
+    title: "Webhook forwarding",
+    copy: "Emit signed merchant events with durable delivery logs and retry-ready queueing.",
+    icon: RiWebhookLine,
+  },
+  {
+    title: "AI-ready MCP operations",
+    copy: "Model billing primitives cleanly enough for future assistant-led operations.",
+    icon: RiRobot2Line,
+  },
 ];
 
-function FeaturePill({ children, className }: { children: string; className?: string }) {
+function FeaturePill({
+  children,
+  className,
+}: {
+  children: string;
+  className?: string;
+}) {
   return (
     <span
       className={cn(
@@ -56,7 +81,11 @@ export function LandingPage() {
             >
               Developer Docs
             </a>
-            <LinkButton href="/sign-in" variant="secondary" className="h-10 px-4">
+            <LinkButton
+              href="/sign-in"
+              variant="secondary"
+              className="h-10 px-4"
+            >
               Sign In
             </LinkButton>
           </nav>
@@ -71,29 +100,46 @@ export function LandingPage() {
                 visible: { transition: { staggerChildren: 0.08 } },
               }}
             >
-              <motion.div variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }} className="flex flex-wrap justify-center gap-2">
+              <motion.div
+                variants={{
+                  hidden: { opacity: 0, y: 16 },
+                  visible: { opacity: 1, y: 0 },
+                }}
+                className="flex flex-wrap justify-center gap-2"
+              >
                 <FeaturePill>Managed subscriptions</FeaturePill>
                 <FeaturePill>Nomba native</FeaturePill>
               </motion.div>
               <motion.h1
-                variants={{ hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0 } }}
+                variants={{
+                  hidden: { opacity: 0, y: 28 },
+                  visible: { opacity: 1, y: 0 },
+                }}
                 className="mt-7 text-5xl font-medium leading-[1.02] tracking-tight text-foreground sm:text-6xl lg:text-7xl"
               >
                 Recurring billing infrastructure for Nomba-powered businesses.
               </motion.h1>
               <motion.p
-                variants={{ hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } }}
+                variants={{
+                  hidden: { opacity: 0, y: 24 },
+                  visible: { opacity: 1, y: 0 },
+                }}
                 className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-muted sm:text-xl"
               >
-                Nombasub is a managed subscription engine built on top of Nomba APIs for recurring
-                billing, tokenized cards, direct debit, invoices, webhooks, and merchant billing automation.
+                Nombasub is a managed subscription engine built on top of Nomba
+                APIs for recurring billing, tokenized cards, direct debit,
+                invoices, webhooks, and merchant billing automation.
               </motion.p>
               <motion.div
-                variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
+                variants={{
+                  hidden: { opacity: 0, y: 20 },
+                  visible: { opacity: 1, y: 0 },
+                }}
                 className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
               >
                 <LinkButton href="/sign-up" className="w-full sm:w-auto">
-                  Get Started <RiArrowRightLine className="size-5" aria-hidden />
+                  Get Started{" "}
+                  <RiArrowRightLine className="size-5" aria-hidden />
                 </LinkButton>
                 <a
                   href="http://nombasub.mintlify.site/"
@@ -101,7 +147,10 @@ export function LandingPage() {
                   rel="noreferrer"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-surface-muted px-5 text-sm font-semibold text-foreground transition-colors hover:border-yellow-400/45 hover:bg-surface"
                 >
-                  <RiCodeSSlashLine className="size-5 text-yellow-700 dark:text-yellow-200" aria-hidden />
+                  <RiCodeSSlashLine
+                    className="size-5 text-yellow-700 dark:text-yellow-200"
+                    aria-hidden
+                  />
                   Developer Docs
                 </a>
               </motion.div>
@@ -123,9 +172,16 @@ export function LandingPage() {
                   whileHover={{ y: -4 }}
                   className="rounded-2xl border border-border bg-surface/80 p-5 shadow-sm backdrop-blur-xl dark:bg-white/[0.055] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
                 >
-                  <Icon className="size-6 text-yellow-700 dark:text-yellow-200" aria-hidden />
-                  <h3 className="mt-5 text-base font-semibold text-foreground">{feature.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">{feature.copy}</p>
+                  <Icon
+                    className="size-6 text-yellow-700 dark:text-yellow-200"
+                    aria-hidden
+                  />
+                  <h3 className="mt-5 text-base font-semibold text-foreground">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-muted">
+                    {feature.copy}
+                  </p>
                 </motion.article>
               );
             })}
