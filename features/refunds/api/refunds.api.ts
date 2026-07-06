@@ -14,3 +14,10 @@ function queryString(filters: RefundFilters) {
 export function getRefunds(filters: RefundFilters) {
   return apiRequest<RefundsResponse>(`/v1/checkout/refunds?${queryString(filters)}`);
 }
+
+export function refundInvoice(payload: { invoiceId: string; reason: string }) {
+  return apiRequest<null>("/v1/checkout/refunds", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
