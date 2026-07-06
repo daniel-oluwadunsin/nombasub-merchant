@@ -6,7 +6,6 @@ import {
   RiBankCardLine,
   RiCodeSSlashLine,
   RiExchangeDollarLine,
-  RiGitBranchLine,
   RiRobot2Line,
   RiShieldCheckLine,
   RiWebhookLine,

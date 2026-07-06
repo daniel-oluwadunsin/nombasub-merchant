@@ -1,4 +1,9 @@
-export type SettlementPayoutStatus = "queued" | "pending" | "completed" | "failed" | string;
+export type SettlementPayoutStatus =
+  | "queued"
+  | "pending"
+  | "completed"
+  | "failed"
+  | string;
 
 export type SettlementPayout = {
   id: string;
