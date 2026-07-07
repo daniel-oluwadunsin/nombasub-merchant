@@ -6,7 +6,8 @@ import {
   getCoreRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { RiEditLine, RiInboxLine } from "react-icons/ri";
+import { toast } from "sonner";
+import { RiEditLine, RiGlobalLine, RiInboxLine } from "react-icons/ri";
 import type { Customer } from "@/features/customers/types/customer.types";
 import {
   formatDateTime,
@@ -15,6 +16,13 @@ import {
 import { cn } from "@/lib/utils";
 
 const columnHelper = createColumnHelper<Customer>();
+
+function customerPortalUrl(customer: Customer) {
+  const url = new URL("/portal/session", window.location.origin);
+  url.searchParams.set("customer_id", customer.id);
+  url.searchParams.set("tenant_id", customer.tenantId);
+  return url.toString();
+}
 
 export function CustomersTable({
   customers,
@@ -70,7 +78,19 @@ export function CustomersTable({
       id: "actions",
       header: "",
       cell: ({ row }) => (
-        <div className="flex justify-end">
+        <div className="flex justify-end gap-2">
+          <button
+            type="button"
+            onClick={async (event) => {
+              event.stopPropagation();
+              await navigator.clipboard.writeText(customerPortalUrl(row.original));
+              toast.success("Session link copied successfully");
+            }}
+            title="Copy customer portal link"
+            className="grid size-9 place-items-center rounded-full border border-border text-muted transition-colors hover:border-yellow-400/40 hover:text-yellow-700 dark:hover:text-yellow-100"
+          >
+            <RiGlobalLine className="size-4" aria-hidden />
+          </button>
           <button
             type="button"
             onClick={(event) => {

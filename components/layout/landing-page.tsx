@@ -156,36 +156,6 @@ export function LandingPage() {
             </motion.div>
           </div>
         </section>
-        <section className="pb-10">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((feature, index) => {
-              const Icon = feature.icon;
-
-              return (
-                <motion.article
-                  key={feature.title}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ delay: index * 0.05, duration: 0.55 }}
-                  whileHover={{ y: -4 }}
-                  className="rounded-2xl border border-border bg-surface/80 p-5 shadow-sm backdrop-blur-xl dark:bg-white/[0.055] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-                >
-                  <Icon
-                    className="size-6 text-yellow-700 dark:text-yellow-200"
-                    aria-hidden
-                  />
-                  <h3 className="mt-5 text-base font-semibold text-foreground">
-                    {feature.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">
-                    {feature.copy}
-                  </p>
-                </motion.article>
-              );
-            })}
-          </div>
-        </section>
       </div>
     </main>
   );

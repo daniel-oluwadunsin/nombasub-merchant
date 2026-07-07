@@ -3,6 +3,7 @@ export type Customer = {
   code: string;
   name: string | null;
   email: string;
+  tenantId: string;
   phoneNumber: string | null;
   externalRef: string | null;
   createdAt: string;
